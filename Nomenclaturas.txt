@@ -1,0 +1,15 @@
+$git commit -m "<NA>-<dd-mm-aa> <tipo> : <Descripcion>"
+NA -> iniciales de nombre y apellido
+dd-mm-aa -> fecha del commit
+tipo -> tipo de commit de la lista de abajo
+Descripcion -> Descripcion corta de lo que hace el commit
+______________________________________________________________________________________________________________
+Tipo de Commit	|Caso de uso								|Ejemplo
+feat		|Caracteristica para el usuario o nueva					|DK-dd-mm-aa feat: autenticacion de login agregado
+fix		|Correccion de un bug o error						|KP-dd-mm-aa fix: correccion de fallo conexion con DB
+docs		|Cambio en la documentacion				  		|AP-dd-mm-aa docs: actualizado el manual de usuario
+style		|Cambio de formato que no afecta el codigo (identacion,espacios,etc)	|GL-dd-mm-aa style: arregladas identaciones de conection.php
+refactor	|Cambio de codigo que no corrige un bug ni añade funciones		|DK-dd-mm-aa refactor: optimizada la funcion de Registrar
+test		|Añadir o coreegir pruebas existentes			  		|KP-dd-mm-aa test: añadir tests para el carrito de compras
+chore		|Tareas de mantenimiento				  		|AP-dd-mm-aa chore: actualizados paquetes npm 
+¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯
