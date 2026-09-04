@@ -1,0 +1,56 @@
+---
+import AcademicLayout from '../../layouts/AcademicLayout.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+import { getCollection } from 'astro:content';
+
+const allPubs = await getCollection('publications');
+const sortedPubs = allPubs.sort((a, b) => b.data.year - a.data.year);
+---
+<AcademicLayout
+  title="Publicaciones & Artículos Técnicos"
+  description="Artículos técnicos, reportes de investigación aplicada y documentación de proyectos de ingeniería de sistemas por Dieter Fritz Kollros Olguin."
+>
+  <div class="mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-bold text-blue-700 dark:text-blue-400">
+          Producción Académica & Técnica
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+          Publicaciones & Artículos
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+          Compendio de reportes técnicos, análisis comparativos de bases de datos, metodologías de redes y sistemas embebidos desarrollados en la carrera de Ingeniería de Sistemas (UNIFRANZ).
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+        <div class="academic-card p-3 text-center min-w-[100px]">
+          <span class="block text-xl font-serif font-bold text-blue-900 dark:text-blue-400">{sortedPubs.length}</span>
+          <span class="text-[11px] text-slate-500 font-medium">Documentos</span>
+        </div>
+        <div class="academic-card p-3 text-center min-w-[100px]">
+          <span class="block text-xl font-serif font-bold text-emerald-600 dark:text-emerald-400">100%</span>
+          <span class="text-[11px] text-slate-500 font-medium">UNIFRANZ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    {sortedPubs.map(pub => (
+      <PublicationCard
+        title={pub.data.title}
+        authors={pub.data.authors}
+        venue={pub.data.venue}
+        year={pub.data.year}
+        type={pub.data.type}
+        doi={pub.data.doi}
+        pdfUrl={pub.data.pdfUrl}
+        bibtex={pub.data.bibtex}
+        citations={pub.data.citations}
+        tags={pub.data.tags}
+      />
+    ))}
+  </div>
+</AcademicLayout>

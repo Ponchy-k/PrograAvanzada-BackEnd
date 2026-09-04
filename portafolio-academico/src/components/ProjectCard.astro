@@ -1,0 +1,90 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  status: string;
+  institution: string;
+  startDate: string;
+  endDate?: string;
+  tags: string[];
+  slug: string;
+  repoUrl?: string;
+  paperUrl?: string;
+}
+
+const { title, description, category, status, institution, startDate, endDate, tags, slug, repoUrl, paperUrl } = Astro.props;
+
+const categoryColors: Record<string, string> = {
+  'Proyecto Integrador': 'bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 border-purple-200 dark:border-purple-800',
+  'I+D': 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+  'Laboratorio': 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+  'Software & Sistemas': 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800',
+  'Hardware & IoT': 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+  'Redes & Infraestructura': 'bg-cyan-100 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800',
+  'AI & Asistentes': 'bg-pink-100 dark:bg-pink-950/60 text-pink-800 dark:text-pink-300 border-pink-200 dark:border-pink-800',
+};
+
+const statusColors: Record<string, string> = {
+  'En curso': 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40',
+  'Completado': 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40',
+  'En revisión': 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40',
+};
+---
+<div class="academic-card flex flex-col justify-between group">
+  <div>
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class:list={['text-xs font-semibold px-2.5 py-1 rounded-md border', categoryColors[category] || 'bg-slate-100 text-slate-800']}>
+        {category}
+      </span>
+      <span class:list={['text-xs font-medium px-2 py-0.5 rounded-full flex items-center gap-1.5', statusColors[status]]}>
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+        {status}
+      </span>
+    </div>
+
+    <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors leading-snug">
+      <a href={'/proyectos/' + slug} class="hover:underline">
+        {title}
+      </a>
+    </h3>
+
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3 flex items-center gap-1.5">
+      <span>🏛️ {institution}</span>
+      <span>•</span>
+      <span>📅 {startDate} {endDate ? ('- ' + endDate) : '(Actual)'}</span>
+    </p>
+
+    <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed mb-4">
+      {description}
+    </p>
+  </div>
+
+  <div>
+    <div class="flex flex-wrap gap-1.5 mb-4">
+      {tags.map((tag) => (
+        <span class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded font-mono">
+          #{tag}
+        </span>
+      ))}
+    </div>
+
+    <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-medium">
+      <a href={'/proyectos/' + slug} class="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+        Ver detalles & metodología →
+      </a>
+      <div class="flex items-center gap-2">
+        {paperUrl && (
+          <a href={paperUrl} target="_blank" class="text-slate-500 hover:text-slate-900 dark:hover:text-white" title="Ver Paper">
+            📄 Paper
+          </a>
+        )}
+        {repoUrl && (
+          <a href={repoUrl} target="_blank" class="text-slate-500 hover:text-slate-900 dark:hover:text-white" title="Ver Código">
+            💻 Código
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</div>

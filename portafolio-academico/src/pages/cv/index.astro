@@ -1,0 +1,176 @@
+---
+import AcademicLayout from '../../layouts/AcademicLayout.astro';
+---
+<AcademicLayout
+  title="Curriculum Vitae Académico"
+  description="Trayectoria académica, formación en Ingeniería de Sistemas en UNIFRANZ, proyectos integradores, competencias científicas y técnicas de Dieter Fritz Kollros Olguin."
+>
+  <div class="max-w-4xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200 dark:border-slate-800">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-bold text-blue-700 dark:text-blue-400">
+          Documento Académico
+        </span>
+        <h1 class="font-serif text-3xl font-bold text-slate-900 dark:text-white mt-1">Curriculum Vitae</h1>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Dieter Fritz Kollros Olguin • Estudiante de Ingeniería de Sistemas (UNIFRANZ)
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/cv-dieter-fritz-kollros-olguin.pdf"
+          download="CV-Dieter-Fritz-Kollros-Olguin.pdf"
+          class="inline-flex items-center gap-1.5 bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm transition-all"
+        >
+          📥 Descargar PDF
+        </a>
+        <button
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors"
+        >
+          🖨️ Imprimir
+        </button>
+      </div>
+    </div>
+
+    <div class="space-y-10 text-sm">
+      <!-- Educación -->
+      <section>
+        <h2 class="font-serif text-xl font-bold text-blue-950 dark:text-blue-300 uppercase tracking-wider pb-2 border-b border-slate-200 dark:border-slate-800 mb-4 flex items-center gap-2">
+          <span>🎓</span> Formación Académica & Grados
+        </h2>
+        <div class="space-y-4">
+          <div class="academic-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base">
+                Ingeniería de Sistemas
+              </h3>
+              <span class="text-xs text-blue-700 dark:text-blue-400 font-mono font-bold">2022 - Presente</span>
+            </div>
+            <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+              Universidad Franz Tamayo (UNIFRANZ) · Facultad de Ingeniería
+            </p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Formación académica integral en ciencias de la computación, arquitectura de software, modelado y administración de bases de datos relacionales, redes de datos, sistemas embebidos e inteligencia artificial. Desarrollo orientado a la resolución de problemas mediante proyectos prácticos e integradores.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proyectos Integradores & Académicos -->
+      <section>
+        <h2 class="font-serif text-xl font-bold text-blue-950 dark:text-blue-300 uppercase tracking-wider pb-2 border-b border-slate-200 dark:border-slate-800 mb-4 flex items-center gap-2">
+          <span>🔬</span> Proyectos Integradores & de Laboratorio
+        </h2>
+        <div class="space-y-4">
+          <div class="academic-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base">
+                Diseño & Modelado de Redes de Telecomunicaciones
+              </h3>
+              <span class="text-xs text-blue-700 dark:text-blue-400 font-mono">2024 - 2025</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-2">Proyecto Integrador de Infraestructura · UNIFRANZ</p>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+              <li>Diseño y dimensionamiento de topología jerárquica de 3 capas para más de 200 terminales.</li>
+              <li>Segmentación en 4 VLANs con enrutamiento Inter-VLAN y Listas de Control de Acceso (ACLs).</li>
+              <li>Cálculo exhaustivo de subredes eficientes mediante VLSM y simulación en Cisco Packet Tracer.</li>
+            </ul>
+          </div>
+
+          <div class="academic-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base">
+                Sistema Embebido de Control de Acceso Biométrico
+              </h3>
+              <span class="text-xs text-blue-700 dark:text-blue-400 font-mono">2024</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-2">Laboratorio de Hardware y Robótica · UNIFRANZ</p>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+              <li>Programación de firmware de bajo nivel en C++ para microcontroladores (Arduino / ESP32).</li>
+              <li>Integración de sensor óptico dactilar con extracción de minucias y validación en menos de 0.8s.</li>
+              <li>Comunicación serial asíncrona con script Python para persistencia en MySQL y PostgreSQL.</li>
+            </ul>
+          </div>
+
+          <div class="academic-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base">
+                Asistente Interactivo de Apoyo Emocional (BMO)
+              </h3>
+              <span class="text-xs text-blue-700 dark:text-blue-400 font-mono">2024</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-2">Proyecto de Inteligencia Artificial & Software</p>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+              <li>Lógica conversacional con procesamiento de lenguaje natural (NLP) y análisis de sentimiento en Python.</li>
+              <li>Interfaz reactiva con HTML5, CSS y JavaScript, con dinámicas guiadas de respiración y bienestar.</li>
+              <li>Base de datos normalizada en PostgreSQL para registro histórico de notas y estados anímicos.</li>
+            </ul>
+          </div>
+
+          <div class="academic-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+              <h3 class="font-serif font-bold text-slate-900 dark:text-white text-base">
+                Modelado Predictivo de Conversión en E-Commerce
+              </h3>
+              <span class="text-xs text-blue-700 dark:text-blue-400 font-mono">2025</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-2">Proyecto de Minería de Datos & Machine Learning</p>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+              <li>Pipeline de análisis con Pandas, NumPy y Scikit-Learn alcanzando 89% de precisión ROC-AUC.</li>
+              <li>Comparación rigurosa de algoritmos de clasificación (Regresión Logística, Random Forest, Gradient Boosting).</li>
+              <li>Análisis de variables críticas en sesiones de navegación para anticipar intención de compra.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Competencias Técnicas -->
+      <section>
+        <h2 class="font-serif text-xl font-bold text-blue-950 dark:text-blue-300 uppercase tracking-wider pb-2 border-b border-slate-200 dark:border-slate-800 mb-4 flex items-center gap-2">
+          <span>⚙️</span> Competencias Científicas y Técnicas
+        </h2>
+        <div class="academic-card grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <span class="font-semibold text-slate-900 dark:text-slate-200 block mb-1">🗄️ Bases de Datos Relacionales:</span>
+            <p class="text-slate-600 dark:text-slate-400">MySQL, PostgreSQL, SQL Relacional (DML / DDL), Normalización (1FN a 3FN), Procedimientos Almacenados, Triggers, Optimización de Consultas.</p>
+          </div>
+          <div>
+            <span class="font-semibold text-slate-900 dark:text-slate-200 block mb-1">💻 Lenguajes de Programación & Web:</span>
+            <p class="text-slate-600 dark:text-slate-400">Python, C# (.NET Multicapa), C++, JavaScript, HTML5, CSS3.</p>
+          </div>
+          <div>
+            <span class="font-semibold text-slate-900 dark:text-slate-200 block mb-1">📡 Redes & Telecomunicaciones:</span>
+            <p class="text-slate-600 dark:text-slate-400">Cisco Packet Tracer, Subnetting & VLSM, VLANs (802.1Q), Enrutamiento Inter-VLAN, ACLs de Seguridad, Protocolos TCP/IP (DHCP, DNS, SSH).</p>
+          </div>
+          <div>
+            <span class="font-semibold text-slate-900 dark:text-slate-200 block mb-1">🤖 IA & Sistemas Embebidos:</span>
+            <p class="text-slate-600 dark:text-slate-400">Inteligencia Artificial (Básico - Machine Learning supervisado, NLP), Firmware C++ para Arduino/ESP32, Sensores Biométricos, Git/GitHub, Linux/Windows.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Idiomas & Información -->
+      <section>
+        <h2 class="font-serif text-xl font-bold text-blue-950 dark:text-blue-300 uppercase tracking-wider pb-2 border-b border-slate-200 dark:border-slate-800 mb-4 flex items-center gap-2">
+          <span>🌐</span> Idiomas & Afiliación Institucional
+        </h2>
+        <div class="academic-card divide-y divide-slate-100 dark:divide-slate-800">
+          <div class="py-2.5 first:pt-0">
+            <span class="font-semibold text-slate-900 dark:text-white">Universidad Franz Tamayo (UNIFRANZ)</span>
+            <p class="text-xs text-slate-500">Estudiante activo de la Carrera de Ingeniería de Sistemas (Bolivia)</p>
+          </div>
+          <div class="py-2.5">
+            <span class="font-semibold text-slate-900 dark:text-white">Español</span>
+            <p class="text-xs text-slate-500">Nativo / Lengua Materna</p>
+          </div>
+          <div class="py-2.5 last:pb-0">
+            <span class="font-semibold text-slate-900 dark:text-white">Inglés Técnico</span>
+            <p class="text-xs text-slate-500">Lectura y comprensión de documentación técnica, papers de ingeniería y especificaciones de software.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</AcademicLayout>

@@ -1,0 +1,93 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const navItems = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Proyectos Académicos', href: '/proyectos' },
+  { name: 'Publicaciones & Artículos', href: '/publicaciones' },
+  { name: 'Formación & Materias', href: '/docencia' },
+  { name: 'CV Académico', href: '/cv' },
+  { name: 'Contacto', href: '/contacto' },
+];
+
+const pathname = Astro.url.pathname;
+---
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center space-x-3 group">
+      <div class="w-9 h-9 rounded-xl bg-blue-900 dark:bg-blue-600 text-white flex items-center justify-center font-bold text-base shadow-sm group-hover:scale-105 transition-transform">
+        DK
+      </div>
+      <div>
+        <span class="block font-serif font-bold text-slate-900 dark:text-white leading-tight text-sm sm:text-base">
+          Dieter Fritz Kollros Olguin
+        </span>
+        <span class="block text-xs text-blue-800 dark:text-blue-400 font-medium">
+          Ingeniería de Sistemas · UNIFRANZ
+        </span>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center space-x-1">
+      {navItems.map((item) => {
+        const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors',
+              isActive
+                ? 'text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 font-bold'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900',
+            ]}
+          >
+            {item.name}
+          </a>
+        );
+      })}
+      <div class="pl-2 border-l border-slate-200 dark:border-slate-800">
+        <ThemeToggle />
+      </div>
+    </nav>
+
+    <div class="flex items-center space-x-2 lg:hidden">
+      <ThemeToggle />
+      <button
+        id="mobile-menu-btn"
+        aria-label="Abrir menú"
+        class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-1">
+    {navItems.map((item) => {
+      const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+      return (
+        <a
+          href={item.href}
+          class:list={[
+            'block px-3 py-2 rounded-md text-sm font-medium',
+            isActive
+              ? 'text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 font-bold'
+              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900',
+          ]}
+        >
+          {item.name}
+        </a>
+      );
+    })}
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>
