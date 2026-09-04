@@ -1,0 +1,192 @@
+---
+import AcademicLayout from '../layouts/AcademicLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects.filter(p => p.data.featured).slice(0, 4);
+
+const allPublications = await getCollection('publications');
+const recentPublications = allPublications.sort((a, b) => b.data.year - a.data.year).slice(0, 4);
+---
+<AcademicLayout title="Inicio">
+  <section class="mb-16">
+    <div class="academic-card flex flex-col md:flex-row items-center md:items-start gap-8 bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border-slate-200 dark:border-slate-800">
+      <div class="relative flex-shrink-0">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl shadow-lg border-2 border-blue-900/20 dark:border-blue-500/30 bg-blue-50 dark:bg-slate-800 p-3 flex items-center justify-center">
+          <div class="w-full h-full rounded-xl bg-blue-900/10 dark:bg-blue-500/10 flex flex-col items-center justify-center text-center p-2">
+            <span class="text-4xl sm:text-5xl mb-1">🎓</span>
+            <span class="font-serif font-bold text-xs sm:text-sm text-blue-950 dark:text-blue-300">UNIFRANZ</span>
+          </div>
+        </div>
+        <span class="absolute -bottom-2 -right-2 bg-blue-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow uppercase tracking-wide">
+          Ing. de Sistemas
+        </span>
+      </div>
+
+      <div class="flex-grow text-center md:text-left space-y-4">
+        <div>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1.5">
+            <span class="text-xs font-semibold text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/80 px-2.5 py-0.5 rounded-full border border-blue-200/60 dark:border-blue-800/60">
+              🎓 Estudiante de Pregrado · UNIFRANZ
+            </span>
+            <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 rounded-full">
+              📍 Bolivia
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-900 dark:text-white leading-tight">
+            Dieter Fritz Kollros Olguin
+          </h1>
+          <p class="text-sm sm:text-base text-blue-900 dark:text-blue-400 mt-1 font-semibold">
+            Ingeniería de Sistemas · Bases de Datos Relacionales & Telecomunicaciones
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            🏛️ Universidad Franz Tamayo (UNIFRANZ) • Facultad de Ingeniería
+          </p>
+        </div>
+
+        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl">
+          Estudiante de <strong>Ingeniería de Sistemas en la Universidad Franz Tamayo (UNIFRANZ)</strong>. Especializado en gestión y modelado de bases de datos relacionales (<strong>MySQL, PostgreSQL</strong>), desarrollo de software (<strong>Python, C#, C++, JavaScript, HTML5/CSS</strong>), diseño y simulación de infraestructura de redes (<strong>Cisco Packet Tracer, VLANs, VLSM</strong>), sistemas embebidos IoT con biometría dactilar y modelos predictivos con <strong>Inteligencia Artificial (Básico)</strong>.
+        </p>
+
+        <div class="pt-2 flex flex-wrap gap-1.5 justify-center md:justify-start">
+          <span class="text-xs font-medium px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            🗄️ MySQL & PostgreSQL
+          </span>
+          <span class="text-xs font-medium px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            📡 Redes Cisco & VLSM / VLANs
+          </span>
+          <span class="text-xs font-medium px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            🔐 IoT Biométrico & C++
+          </span>
+          <span class="text-xs font-medium px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            💻 Python, C# (.NET), C++, JS
+          </span>
+          <span class="text-xs font-medium px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            🤖 Inteligencia Artificial (ML / NLP)
+          </span>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <a
+            href="/cv"
+            class="inline-flex items-center gap-2 bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition-all hover:scale-105"
+          >
+            📄 Ver CV Académico
+          </a>
+          <a
+            href="/cv-dieter-fritz-kollros-olguin.pdf"
+            download="CV-Dieter-Fritz-Kollros-Olguin.pdf"
+            class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition-all"
+          >
+            📥 Descargar CV (PDF)
+          </a>
+          <a
+            href="/publicaciones"
+            class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-all"
+          >
+            📚 Artículos & Reportes
+          </a>
+          <a
+            href="/contacto"
+            class="inline-flex items-center gap-2 text-blue-700 dark:text-blue-400 hover:underline text-xs sm:text-sm font-semibold px-2 py-2"
+          >
+            ✉️ Contactar →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-xs uppercase tracking-widest font-bold text-slate-400 dark:text-slate-500 mb-4">
+      Indicadores Académicos & Tecnológicos
+    </h2>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="academic-card text-center p-4">
+        <span class="block text-2xl sm:text-3xl font-serif font-bold text-blue-900 dark:text-blue-400">UNIFRANZ</span>
+        <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">Ingeniería de Sistemas</span>
+      </div>
+      <div class="academic-card text-center p-4">
+        <span class="block text-2xl sm:text-3xl font-serif font-bold text-amber-600 dark:text-amber-400">8+</span>
+        <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">Lenguajes & Tecnologías</span>
+      </div>
+      <div class="academic-card text-center p-4">
+        <span class="block text-2xl sm:text-3xl font-serif font-bold text-emerald-600 dark:text-emerald-400">5</span>
+        <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">Proyectos Integradores</span>
+      </div>
+      <div class="academic-card text-center p-4">
+        <span class="block text-2xl sm:text-3xl font-serif font-bold text-purple-600 dark:text-purple-400">4</span>
+        <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">Artículos & Reportes</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          Proyectos Académicos e Integradores
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Diseños de infraestructura de redes, control biométrico IoT, sistemas multicapa y modelos predictivos con IA.
+        </p>
+      </div>
+      <a href="/proyectos" class="text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline">
+        Ver catálogo ({allProjects.length}) →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {featuredProjects.map(project => (
+        <ProjectCard
+          title={project.data.title}
+          description={project.data.description}
+          category={project.data.category}
+          status={project.data.status}
+          institution={project.data.institution}
+          startDate={project.data.startDate}
+          endDate={project.data.endDate}
+          tags={project.data.tags}
+          slug={project.slug}
+          repoUrl={project.data.repoUrl}
+          paperUrl={project.data.paperUrl}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          Publicaciones & Reportes Técnicos
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Estudios de benchmarking de bases de datos relacionales, metodologías de redes y desarrollo de firmware embebido.
+        </p>
+      </div>
+      <a href="/publicaciones" class="text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline">
+        Ver todas las publicaciones →
+      </a>
+    </div>
+
+    <div class="space-y-4">
+      {recentPublications.map(pub => (
+        <PublicationCard
+          title={pub.data.title}
+          authors={pub.data.authors}
+          venue={pub.data.venue}
+          year={pub.data.year}
+          type={pub.data.type}
+          doi={pub.data.doi}
+          pdfUrl={pub.data.pdfUrl}
+          bibtex={pub.data.bibtex}
+          citations={pub.data.citations}
+          tags={pub.data.tags}
+        />
+      ))}
+    </div>
+  </section>
+</AcademicLayout>

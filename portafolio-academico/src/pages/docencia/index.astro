@@ -1,0 +1,148 @@
+---
+import AcademicLayout from '../../layouts/AcademicLayout.astro';
+
+const academicSubjects = [
+  {
+    code: "BD-301",
+    name: "Modelado y Gestión de Bases de Datos Relacionales",
+    level: "Carrera de Ing. de Sistemas · UNIFRANZ",
+    semester: "Formación Avanzada",
+    role: "Dominio Teórico-Práctico",
+    description: "Diseño entidad-relación, normalización de datos (1FN a 3FN/Boyce-Codd), transacciones ACID, triggers, procedimientos almacenados y optimización de consultas en MySQL y PostgreSQL.",
+    topics: ["MySQL", "PostgreSQL", "Normalización", "Triggers", "Optimizaciones SQL"]
+  },
+  {
+    code: "RED-401",
+    name: "Redes de Datos y Telecomunicaciones",
+    level: "Carrera de Ing. de Sistemas · UNIFRANZ",
+    semester: "Formación Avanzada",
+    role: "Dominio Teórico-Práctico",
+    description: "Topologías jerárquicas, segmentación de tráfico por VLANs, enrutamiento Inter-VLAN (Router-on-a-Stick), direccionamiento eficiente con VLSM y seguridad perimetral con ACLs.",
+    topics: ["Cisco Packet Tracer", "VLSM", "VLANs 802.1Q", "ACLs", "DHCP/DNS"]
+  },
+  {
+    code: "SOF-202",
+    name: "Arquitectura de Software y Programación Multicapa",
+    level: "Carrera de Ing. de Sistemas · UNIFRANZ",
+    semester: "Formación Avanzada",
+    role: "Dominio Teórico-Práctico",
+    description: "Diseño de soluciones modulares en C# (.NET) y Python con patrones de capas (Presentación, Negocio, Acceso a Datos), inyección de dependencias y persistencia segura.",
+    topics: ["C# (.NET)", "Python", "Arquitectura N-Capas", "DTOs", "Inyección de Dependencias"]
+  },
+  {
+    code: "EMB-305",
+    name: "Sistemas Embebidos y Hardware IoT",
+    level: "Carrera de Ing. de Sistemas · UNIFRANZ",
+    semester: "Formación de Especialidad",
+    role: "Dominio Teórico-Práctico",
+    description: "Programación de bajo nivel en C++ para microcontroladores (Arduino / ESP32), integración de sensores ópticos biométricos, buses de comunicación UART y actuadores electromecánicos.",
+    topics: ["C++ Embebido", "Arduino / ESP32", "Sensores Biométricos", "Comunicación Serial", "IoT"]
+  },
+  {
+    code: "IA-402",
+    name: "Inteligencia Artificial y Analítica Predictiva",
+    level: "Carrera de Ing. de Sistemas · UNIFRANZ",
+    semester: "Formación de Especialidad",
+    role: "Dominio Teórico-Práctico",
+    description: "Modelos de clasificación supervisada (Random Forest, Gradient Boosting, Regresión Logística), métricas de evaluación ROC-AUC/F1-Score y procesamiento básico de lenguaje natural.",
+    topics: ["Python", "Scikit-Learn", "Machine Learning", "Pandas", "NLP Básico"]
+  }
+];
+
+const collaborations = [
+  {
+    title: "Mentoría de Estudio y Talleres de SQL Relacional",
+    role: "Colaboración Académica entre Pares",
+    description: "Sesiones guiadas sobre diseño de esquemas entidad-relación, normalización de tablas y optimización de consultas complejas para estudiantes de ingeniería.",
+    year: "2024 - 2025"
+  },
+  {
+    title: "Asesoría en Simulación de Redes en Cisco Packet Tracer",
+    role: "Apoyo en Laboratorio de Telecomunicaciones",
+    description: "Orientación práctica en el cálculo de subredes con VLSM y configuración de switches administrables y routers para proyectos de semestre.",
+    year: "2024 - 2025"
+  }
+];
+---
+<AcademicLayout
+  title="Formación Académica & Asignaturas Clave"
+  description="Áreas de especialidad, materias cursadas en UNIFRANZ, dominio técnico y colaboración académica de Dieter Fritz Kollros Olguin."
+>
+  <div class="mb-8">
+    <span class="text-xs uppercase tracking-widest font-bold text-blue-700 dark:text-blue-400">
+      Formación Universitaria
+    </span>
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+      Asignaturas Clave & Formación Académica
+    </h1>
+    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl">
+      Estructura de conocimientos consolidados en la carrera de <strong>Ingeniería de Sistemas (UNIFRANZ)</strong>, materias troncales de especialidad y participación en talleres técnicos.
+    </p>
+  </div>
+
+  <section class="mb-12">
+    <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6">
+      Áreas de Especialidad Cursadas en UNIFRANZ
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {academicSubjects.map(subject => (
+        <div class="academic-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded">
+                {subject.code}
+              </span>
+              <span class="text-xs text-slate-500 font-medium">{subject.semester}</span>
+            </div>
+
+            <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white mb-1">
+              {subject.name}
+            </h3>
+
+            <p class="text-xs text-blue-700 dark:text-blue-400 font-medium mb-3">
+              {subject.role} • {subject.level}
+            </p>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              {subject.description}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+            {subject.topics.map(topic => (
+              <span class="text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded">
+                {topic}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6">
+      Mentoría Académica & Colaboración Estudiantil
+    </h2>
+
+    <div class="academic-card divide-y divide-slate-100 dark:divide-slate-800">
+      {collaborations.map(c => (
+        <div class="py-4 first:pt-0 last:pb-0">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <span class="font-semibold text-slate-900 dark:text-white text-sm">
+              {c.title}
+            </span>
+            <span class="text-xs text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded font-medium">
+              {c.year}
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mb-1 font-medium">{c.role}</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {c.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+</AcademicLayout>

@@ -1,0 +1,41 @@
+---
+import AcademicLayout from '../../layouts/AcademicLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+---
+<AcademicLayout
+  title="Proyectos Académicos e Integradores"
+  description="Proyectos académicos, integradores y de laboratorio desarrollados por Dieter Fritz Kollros Olguin en la carrera de Ingeniería de Sistemas en UNIFRANZ."
+>
+  <div class="mb-8">
+    <span class="text-xs uppercase tracking-widest font-bold text-blue-700 dark:text-blue-400">
+      Ingeniería & Soluciones
+    </span>
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+      Proyectos Académicos
+    </h1>
+    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-3xl">
+      Registro y documentación detallada de proyectos integradores en diseño de redes Cisco, control de acceso biométrico IoT con microcontroladores en C++, asistentes conversacionales y modelos predictivos de Machine Learning.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {projects.map(project => (
+      <ProjectCard
+        title={project.data.title}
+        description={project.data.description}
+        category={project.data.category}
+        status={project.data.status}
+        institution={project.data.institution}
+        startDate={project.data.startDate}
+        endDate={project.data.endDate}
+        tags={project.data.tags}
+        slug={project.slug}
+        repoUrl={project.data.repoUrl}
+        paperUrl={project.data.paperUrl}
+      />
+    ))}
+  </div>
+</AcademicLayout>
